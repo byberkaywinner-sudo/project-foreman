@@ -1,0 +1,111 @@
+ForemanAppTests — depo: /tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/pkgverify/Foreman_WinForms
+Test çıktı kökü: /tmp/ForemanAppTests/run-20261123114235-2459e2fa
+  [seçildi] %TEMP%: /tmp/ForemanAppTests/run-20261123114235-2459e2fa
+
+[GEÇTİ] ENV-0: test çıktı kökü üretimdeki çıktı klasörü kuralını geçiyor (proje/çözüm klasörlerinin dışında, yazılabilir)
+[GEÇTİ] V-1: App, A paketi + BuildValidator çekirdeğine bağlı (gömülü Program.cs SHA-256 = 7595cba0…)
+[GEÇTİ] V-2: gömülü kaynak, diskteki ../ProjectForeman/Program.cs ile bayt bayt aynı (derlenen çekirdek ile gösterilen sürüm aynı)
+[GEÇTİ] V-3: Ayarlar ekranında gösterilen salt okunur değerler çekirdekteki sabitlerle aynı
+[GEÇTİ] V-4: çekirdek derlemesi (ProjectForeman.dll) mevcut ForemanTests projesinin derlediği kaynağın aynısından üretilir (ProjectReference yolu)
+[GEÇTİ] A-1: GateDecision'ın public kurucusu yok ve çekirdek InternalsVisibleTo vermiyor (App/arayüz kapı kararı üretemez)
+[GEÇTİ] A-2: App/WinForms kaynaklarında kapı ve yayın yolunu atlatan hiçbir çağrı yok
+[GEÇTİ] A-3: kalite döngüsü, yayın ve denetim yalnızca orkestratörde ve tam bir kez çağrılır; BuildValidator ve SAST her zaman gerçek fonksiyonlardır
+[GEÇTİ] A-4: App/WinForms dosya yazımı yalnızca kendi geçmiş/ayar/günlük dosyalarıyla sınırlı (Generated_* ve denetim raporu yalnızca çekirdek tarafından yazılır)
+[GEÇTİ] A-5: çekirdekte ajanlara yönelik tür kontrolü yalnızca Reviewer ham çıktısı için var; gözlemci gerçek ReviewerAgent türünü korur
+[GEÇTİ] A-6: WinForms çekirdeğe doğrudan bağlanmaz: 'using ProjectForeman;' yok, csproj yalnızca App'e referans verir, NuGet paketi yok
+[GEÇTİ] A-7: görünüm modelleri bağımsız: Presentation/ViewModels yalnızca System ad alanlarını kullanır
+[GEÇTİ] A-8: arayüzde iptal/durdurma düğmesi yok (çekirdekte gerçek iptal desteği bulunmuyor)
+[GEÇTİ] P-7: kabuk görünüm modelleri — bağlantı metni yalnızca sunucunun bildirdiği model kimliğini gösterir; çekirdek sürüm etiketi doğru
+[GEÇTİ] P-8: LmStudioProbe — sahte sunucuya karşı model listesini okur; kapalı porta karşı ulaşılamıyor döner (model çağrısı yapmaz)
+[GEÇTİ] O-1: PASS akışı — ajan sırası, Foreman/Planner/Developer girdileri Main ile birebir; dosyalar ve denetim yazılır
+[GEÇTİ] O-2: ProjectMemory kayıtları Main ile aynı metin ve sırada (model isteklerindeki hafıza bağlamı aynı kalır)
+[GEÇTİ] O-3: kalite döngüsü eşdeğerliği — PASS: orkestratör ile Main'in doğrudan çekirdek çağrısı aynı kayıtları ve ajan girdilerini üretir
+[GEÇTİ] O-4: eşdeğerlik — derleme hatası [B1] sonra düzeltme: Security/Reviewer 1. denemede atlanır, 2. deneme girdisi aynı
+[GEÇTİ] O-5: eşdeğerlik — SAST engelleyici bulgu (iki denemede de) → FAIL
+[GEÇTİ] O-6: eşdeğerlik — Reviewer iki kez FAIL → FAIL, deneme sınırı 2
+[GEÇTİ] O-7: eşdeğerlik — Developer iki kez hata (retry dahil) → ERROR, döngü erken biter
+[GEÇTİ] O-8: eşdeğerlik — Security iki kez hata → ERROR
+[GEÇTİ] O-8b: sarmalayıcılar ajan çıktısını hiç değiştirmez (baştaki/sondaki boşluk ve satır sonları dahil) — Planner/Developer girdileri ve kayıtlar aynı
+[GEÇTİ] O-9: Foreman retry — 1. çağrı hata, 2. çağrı aynı girdiyle; olaylarda aynı adımın 2. çağrısı olarak görünür
+[GEÇTİ] O-10: Foreman iki kez hata → görev biter: Planner/Developer çağrılmaz, dosya ve denetim kaydı YAZILMAZ (Main ile aynı), hafızaya yazılmaz
+[GEÇTİ] O-11: Planner iki kez hata → Developer çağrılmaz, dosya/denetim yok; hafızada yalnızca Foreman kaydı
+[GEÇTİ] O-12: BuildValidator her denemede gerçekten çağrılır; derleme hatasında dosya yazılmaz, denetim [B1] içerir
+[GEÇTİ] O-13: olay sırası (PASS) gerçek çağrı sırasını izler; kapı kararı yalnızca işlem sonunda (IsFinalResult) bildirilir
+[GEÇTİ] O-14: deneme numaraları — [B1] sonrası 2. deneme; Developer retry aynı denemede kalır (Call=2)
+[GEÇTİ] O-15: geçersiz girdi — boş, boşluk ve 'exit' hiçbir ajana gönderilmez (Main ile aynı)
+[GEÇTİ] O-16: çıktı klasörü bir proje klasörünün içindeyse (veya göreli yol) çalıştırma başlamaz, hiçbir dosya yazılmaz
+[GEÇTİ] O-17: aynı anda ikinci çalıştırma reddedilir (Busy) ve hiçbir ajanı çağırmaz; ilk çalıştırma bitince kilit açılır
+[GEÇTİ] O-18: ajan istisnası programı kapatmaz → Crashed; denetim yazılmaz; kilit açılır; sarmalayıcı istisnayı değiştirmeden iletir
+[GEÇTİ] O-19: denetim raporu aynı klasörde ekleme yapar; önceki görev bölümü bayt bayt korunur
+[GEÇTİ] O-20: FAIL sonrası önceden yazılmış onaylı dosyalar korunur (çekirdeğin davranışı orkestratörde de geçerli)
+[GEÇTİ] P-1: AttemptSummary — kaydı olmayan adım 'Çalışmadı' (NotRun) gösterilir, asla 'Geçti' değil ([B1] denemesinde Security/Reviewer)
+[GEÇTİ] P-2: AttemptSummary — BuildValidation kaydı yoksa NotRun; SAST engelleyici → Failed
+[GEÇTİ] P-3: CodeSections çekirdeğin CodeFenceParser'ı ile C# ve SQL'i ayırır
+[GEÇTİ] P-4: RunHistoryStore — yalnızca ekleme; bozuk satır atlanır ve sayılır; Dashboard sayıları gerçek kayıtlardan
+[GEÇTİ] P-5: ConsoleCapture — iş parçacıkları arasında kayıpsız; Drain yalnızca yeni metni verir
+[GEÇTİ] P-6: AppSettings — bozuk ayar dosyası varsayılana döner ve dosyayı silmez; kayıt/yükleme Türkçe yol korunur
+[GEÇTİ] W-1: canlı akış — olayların HER ara noktasında kapı satırı sonuç göstermez (PASS/FAIL yok), çalışan adım 'Çalışıyor'
+[GEÇTİ] W-2: canlı akış — Planner başladığında Foreman 'Tamamlandı', Planner 'Çalışıyor', deneme grubu henüz yok
+[GEÇTİ] W-3: bitmiş akış [B1]→PASS — 1. denemede Security/Reviewer 'Çalışmadı', kapı FAIL [B1]; 2. deneme PASS; dosyalar yazıldı, denetim eklendi
+[GEÇTİ] W-4: Foreman iki kez hata — Foreman 'Hata' (2 çağrı), Planner 'Çalışmadı', deneme grubu yok; denetim 'Yazılmadı' ve nedeni; çekirdeğin hata metni gösterilir
+[GEÇTİ] W-5: Developer retry — aynı denemede kalır; satır 'Tamamlandı' ve 'yeniden denendi' notu, çağrı sayısı 2
+[GEÇTİ] W-6: bitmiş akışta kesin kaynak çekirdeğin kaydıdır — olaylar eksik olsa da satırlar AttemptRecord'dan gelir
+[GEÇTİ] W-7: rozet — çalışırken IsRunning ve başlangıç zamanı; bitince karar metni
+[GEÇTİ] W-8: Yeni Görev kuralları — boş/exit/çalışırken/geçersiz klasörde çalıştırılamaz; geçerli klasör ve metinle çalıştırılabilir
+[GEÇTİ] W-9: RunLogWriter — üretilen dosya adlarına, .cs uzantısına ve proje klasörlerine yazmaz; geçerli yere yazar
+[GEÇTİ] RC-1: RunCoordinator — çalıştırma tamamlanır, oturum biter, geçmişe 1 kayıt eklenir, ham günlük yeni çalıştırmada sıfırlanır
+[GEÇTİ] RC-2: RunCoordinator — çalışırken ikinci başlatma null döner, hiçbir ajan çağrılmaz, mevcut oturum değişmez
+[GEÇTİ] RC-3: RunCoordinator — pipeline çağıran iş parçacığında değil arka planda çalışır (arayüz kilitlenmez)
+[GEÇTİ] RC-4: RunCoordinator — geçmiş yazılamazsa HistoryError bildirilir, çalıştırma sonucu yine döner
+[GEÇTİ] OP-1: PASS — 'Onaylı' sürüm çekirdeğin YAZDIĞI dosyanın içeriğiyle birebir aynı (C# ve SQL); şerit yok; varsayılan seçim onaylı
+[GEÇTİ] OP-2: FAIL — onaylı sürüm YOK; tüm denemeler 'ONAYLANMAMIŞ' şeritli; kopyalama başlığı C#'ta // ve SQL'de -- ile başlar
+[GEÇTİ] OP-3: [B1]→PASS — 1. deneme onaylanmamış (FAIL), 2. deneme ve 'Onaylı' sürüm onaylı
+[GEÇTİ] OP-4: PASS ama dosya sonradan silinmiş — onaylı sürüm çekirdeğin onayladığı metinden gösterilir ve bu açıkça belirtilir
+[GEÇTİ] OP-5: kod yoksa açık mesaj — Developer hatası 'Kod üretilmedi' + çekirdeğin hata metni; Foreman hatasında sürüm yok; çalışırken bekleme mesajı
+[GEÇTİ] OP-6: kapsam notları — C#: BCL + List<T>, veritabanına bağlanmaz; SQL: yalnızca CREATE TABLE şeması, çalıştırılmaz
+[GEÇTİ] TK-1: renklendirme belirteçleri metni boşluksuz/örtüşmesiz kapsar ve birleştirince girdinin AYNISI olur (CRLF, Türkçe, kapanmamış metin dahil)
+[GEÇTİ] AU-1: Derleme Doğrulama [B1]→PASS — 1. deneme 'Başarısız', CS0103 tanısı konumuyla, açıklaması ve [B1] satırı; 2. deneme tutarlı, [B0]
+[GEÇTİ] AU-2: Derleme Doğrulama — doğrulama kaydı yoksa 'Çalışmadı' ve nedeni (asla 'geçti' değil); çalışırken/boşken mesaj
+[GEÇTİ] AU-3: kod ve gerekçe katalogları çekirdekle eşleşir — katalogdaki her kod çekirdekte üretilir; çekirdeğin ürettiği her BV kodu ve [X#] etiketi katalogda açıklanır
+[GEÇTİ] AU-4: Güvenlik Denetimi SAST FAIL — engelleyici CWE-89 bulgusu, kapı gerekçesi [R4] açıklamasıyla; Reviewer PASS olsa da karar FAIL; nihai gerekçeler çekirdekle aynı
+[GEÇTİ] AU-5: Güvenlik Denetimi — kod parçaları ve Security/Reviewer metinleri çekirdeğin AuditRedactor'ı ile AYNEN maskelenir (çekirdeğin tanıdığı 'password = "…"' değeri gösterilmez)
+[GEÇTİ] AU-6: denetim raporu — ekran dosyayı yalnızca okur (bayt değişmez), görev sayısı doğru; Foreman hatasında 'eklenmedi' notu; büyük dosyada son kısım
+[GEÇTİ] DB-1: Genel Bakış — geçmiş yoksa HİÇBİR sayı uydurulmaz: tüm değerler '—', son çalıştırma yok, kaynak dosya belirtilir
+[GEÇTİ] DB-2: Genel Bakış — metrikler gerçek kayıtlardan: 3 çalıştırma (PASS, FAIL[B1]×2, Foreman hatası), son çalıştırmalar en yeni üstte
+[GEÇTİ] DB-3: Genel Bakış — farklı çekirdekle yapılmış kayıt işaretlenir; bozuk satır uyarısı gösterilir
+[GEÇTİ] ST-1: Ayarlar — çekirdek SHA-256 ve işaretler CoreInfo ile aynı; sabit değerler salt okunur açıklamasıyla; geçersiz klasör işaretlenir
+[GEÇTİ] CK-1: klasör kuralı DEĞİŞMEDİ — üst klasörlerden birinde .csproj/.sln/.slnx/.vbproj/.fsproj varsa ret; mesaj engelleyen dosyanın adını ve klasörünü verir
+[GEÇTİ] CK-2: varsayılan çıktı klasörü Belgeler\ProjectForeman\Çıktılar; kayıtlı klasör geçerliyse değişmez
+[GEÇTİ] CK-3: kayıtlı/varsayılan klasör kurala takılırsa kuralı geçen İLK aday seçilir ve nedeni (engelleyen dosya) bildirilir; kural gevşetilmez
+[GEÇTİ] CK-4: hiçbir aday kuralı geçmezse klasör değiştirilmez, neden bildirilir ve görev BAŞLATILAMAZ
+[GEÇTİ] BR-1: geliştirici imzası tek kaynaktan: pencere başlığı, kenar çubuğu ve Genel Bakış Branding metnini kullanır
+[GEÇTİ] RV-1: Çıktı Klasörünü Aç — PASS: bu çalıştırmada yazılan Generated_Library.cs seçili; tam yollar panelde; explorer bağımsız değişkeni /select
+[GEÇTİ] RV-2: FAIL: kod yazılmadı ibaresi, denetim raporu seçili (eski Generated_* gösterilmez); çalışırken ve klasör yokken düğme pasif ve nedeni var
+[GEÇTİ] RV-3: Klasörde Göster (C#/SQL): yazılan dosya seçili; bu çalıştırmada yazılmadıysa eski dosya NOTLA seçilir; klasör dışındaki yol asla seçilmez
+[GEÇTİ] PB-1: Publish_WinForms.bat: WinForms projesini dotnet publish ile Publish klasörüne çıkarır, kısayolu PowerShell'siz oluşturur, kaynak silmez
+[GEÇTİ] AG-1: yalnızca PASS: FAIL/ERROR/çalışırken uygun değil; BuildAsync klasör oluşturmaz ve dotnet'i hiç çağırmaz
+[GEÇTİ] AG-2: PASS uygun; diskteki Generated_Library.cs sonradan değiştirilirse veya silinirse uygun DEĞİL (onaylı kod dışında hiçbir şey paketlenmez)
+[GEÇTİ] AG-3: Roslyn API okuyucu: sınıflar/metotlar/kurucular/veri sınıfları ve Türkçe etiketler (Fx kütüphanesi)
+[GEÇTİ] AG-4: üretilen proje: GeneratedApp.csproj (WinExe, net8.0-windows, WinForms, StartupObject, PackageReference yok), GlobalUsings = BuildValidator'ın örtük using kümesi, kütüphane DEĞİŞMEDEN kopyalanır
+      WinForms başvurusu: Mono WinForms (Linux; .NET 8 Desktop başvurusu yok)
+[GEÇTİ] AG-5: derlenebilirlik (gerçek WinForms başvurularıyla Roslyn): Fx, üyelik ve 'zor' kütüphane (Form/Label/Main/ref/out/generic/record/struct/iç içe/Türkçe ad) + özel karakterli görev başlığı → 0 hata
+[GEÇTİ] AG-6: çalışma zamanı (üretilen ForemanRuntime + UiManifest + kütüphane belleğe yüklenip GERÇEKTEN çalıştırılır): kayıt oluşturma, Havale, kurucu, Register/Login, async, istisna, maske
+[GEÇTİ] AG-7: derleyici servis (sahte dotnet): PASS → Uygulama_Paketi altında YENİ klasör, 'dotnet build <csproj> -c Release', exe yolu; çıktı köküne ve Generated_* dosyalarına dokunulmaz; klasör kuralı bozulmaz
+[GEÇTİ] AG-8: derleme hataları dürüstçe raporlanır: çıkış kodu≠0, zaman aşımı, dotnet yok → Ok=false, exe yok, günlük var; aynı anda ikinci derleme reddedilir
+[GEÇTİ] AG-9: gerçek süreç çalıştırıcı: 'dotnet --version' çıktısı ve çıkış kodu; olmayan program → başlatılamadı; zaman aşımında süreç durdurulur
+[GEÇTİ] AG-10: şablonlar çekirdeğe/kapıya/ağa/dosya sistemine dokunmaz; başlık 'Project Foreman • Otomatik Üretilen Arayüz' ve görev adı
+[GEÇTİ] AG-11: arayüz: düğme metni, yalnızca PASS'ta etkin (Ajan Akışı ve C# Çıktısı), SQL ekranında yok; AppHost onay ister ve exe'yi yalnızca başarılı sonuçtan başlatır
+[GEÇTİ] H-1: Main ↔ orkestratör (sahte LM sunucusu, gerçek ajanlar): PASS — model istekleri, konsol, dosyalar aynı
+[GEÇTİ] H-2: Main ↔ orkestratör: derleme hatası [B1] → düzeltme → PASS
+[GEÇTİ] H-3: Main ↔ orkestratör: Reviewer iki kez FAIL → FAIL, dosya yok
+[GEÇTİ] H-4: Main ↔ orkestratör: Foreman sunucu hatası (500) iki kez → görev biter, denetim yazılmaz
+[GEÇTİ] H-5: Main ↔ orkestratör: Planner 1 kez 500 sonra başarılı (retry) → PASS
+[GEÇTİ] H-6: Main ↔ orkestratör: Developer iki kez 500 → ERROR, dosya yok
+[GEÇTİ] H-8: Main ↔ orkestratör: 1. denemede SQL bloğu eksik → eksik blok uyarısıyla 2. deneme → PASS, dosyalar yazılır
+[GEÇTİ] H-9: Main ↔ orkestratör: SQL bloğu iki denemede de eksik → ERROR, Security/Reviewer yok, dosya yazılmaz
+[GEÇTİ] H-10: Main ↔ orkestratör (gerçek ForemanAgent/PlannerAgent): Foreman/Planner kodu Developer'a ve hafızaya gitmez; Developer'ın fazladan blokları taranmaz/incelenmez/yazılmaz → PASS
+[GEÇTİ] H-7: uçtan uca arayüz yolu (gerçek ajanlar + sahte LM): RunCoordinator → orkestratör → sunucular; [B1]→PASS akışı tüm ekran modellerinde çekirdekle tutarlı
+[GEÇTİ] Z-1: test çalıştırması depo klasörlerine Generated_* veya denetim raporu bırakmadı
+
+Toplam: 103 | Geçen: 103 | Kalan: 0
+Test çıktı kökü silindi: /tmp/ForemanAppTests/run-20261123114235-2459e2fa

@@ -1,0 +1,17 @@
+M1 Planner girdisi biçimi: YAKALANDI
+M2 Developer girdisinde görev yok: YAKALANDI
+M3 BuildValidator kapalı: YAKALANDI
+M4 Foreman hafıza kaydı yok: YAKALANDI
+M5 Trim yok: YAKALANDI
+M6 maxAttempts 3: YAKALANDI
+M7 denetim FAIL'de yazılmıyor: YAKALANDI
+M8 Reviewer tür koruması yok: YAKALANDI
+M9 yayın klasörü cwd: YAKALANDI
+M10 sarmalayıcı çıktıyı değiştiriyor: YAKALANDI
+M11 Planner retry yok: YAKALANDI
+M12 Foreman retry yok: YAKALANDI
+M13 konsol metni farklı: YAKALANDI
+M14 'exit' görev olarak çalışıyor: YAKALANDI
+4
+
+[exited with code 0]

@@ -1,0 +1,307 @@
+ForemanAppTests — kök: /home/claude/foreman
+
+[GEÇTİ] V-1: App, A paketi + BuildValidator çekirdeğine bağlı (gömülü Program.cs SHA-256 = 3e1c3135…)
+[GEÇTİ] V-2: gömülü kaynak, diskteki ../ProjectForeman/Program.cs ile bayt bayt aynı (derlenen çekirdek ile gösterilen sürüm aynı)
+[GEÇTİ] V-3: Ayarlar ekranında gösterilen salt okunur değerler çekirdekteki sabitlerle aynı
+[GEÇTİ] V-4: çekirdek derlemesi (ProjectForeman.dll) mevcut ForemanTests projesinin derlediği kaynağın aynısından üretilir (ProjectReference yolu)
+[GEÇTİ] A-1: GateDecision'ın public kurucusu yok ve çekirdek InternalsVisibleTo vermiyor (App/arayüz kapı kararı üretemez)
+[GEÇTİ] A-2: App/WinForms kaynaklarında kapı ve yayın yolunu atlatan hiçbir çağrı yok
+[GEÇTİ] A-3: kalite döngüsü, yayın ve denetim yalnızca orkestratörde ve tam bir kez çağrılır; BuildValidator ve SAST her zaman gerçek fonksiyonlardır
+[GEÇTİ] A-4: App/WinForms dosya yazımı yalnızca kendi geçmiş/ayar/günlük dosyalarıyla sınırlı (Generated_* ve denetim raporu yalnızca çekirdek tarafından yazılır)
+[GEÇTİ] A-5: çekirdekte ajanlara yönelik tür kontrolü yalnızca Reviewer ham çıktısı için var; gözlemci gerçek ReviewerAgent türünü korur
+[GEÇTİ] A-6: WinForms çekirdeğe doğrudan bağlanmaz: 'using ProjectForeman;' yok, csproj yalnızca App'e referans verir, NuGet paketi yok
+[GEÇTİ] A-7: görünüm modelleri bağımsız: Presentation/ViewModels yalnızca System ad alanlarını kullanır
+[GEÇTİ] A-8: arayüzde iptal/durdurma düğmesi yok (çekirdekte gerçek iptal desteği bulunmuyor)
+[GEÇTİ] P-7: kabuk görünüm modelleri — bağlantı metni yalnızca sunucunun bildirdiği model kimliğini gösterir; çekirdek sürüm etiketi doğru
+[GEÇTİ] P-8: LmStudioProbe — sahte sunucuya karşı model listesini okur; kapalı porta karşı ulaşılamıyor döner (model çağrısı yapmaz)
+[KALDI] O-1: PASS akışı — ajan sırası, Foreman/Planner/Developer girdileri Main ile birebir; dosyalar ve denetim yazılır
+    durum: beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] O-2: ProjectMemory kayıtları Main ile aynı metin ve sırada (model isteklerindeki hafıza bağlamı aynı kalır)
+    System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
+   at System.Collections.Generic.List`1.get_Item(Int32 index)
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_1() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 493
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] O-3: kalite döngüsü eşdeğerliği — PASS: orkestratör ile Main'in doğrudan çekirdek çağrısı aynı kayıtları ve ajan girdilerini üretir
+    PASS durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] O-4: eşdeğerlik — derleme hatası [B1] sonra düzeltme: Security/Reviewer 1. denemede atlanır, 2. deneme girdisi aynı
+    B1→PASS durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] O-5: eşdeğerlik — SAST engelleyici bulgu (iki denemede de) → FAIL
+    SAST durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] O-6: eşdeğerlik — Reviewer iki kez FAIL → FAIL, deneme sınırı 2
+    Reviewer FAIL durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] O-7: eşdeğerlik — Developer iki kez hata (retry dahil) → ERROR, döngü erken biter
+    Developer ERROR durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] O-8: eşdeğerlik — Security iki kez hata → ERROR
+    Security ERROR durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] O-8b: sarmalayıcılar ajan çıktısını hiç değiştirmez (baştaki/sondaki boşluk ve satır sonları dahil) — Planner/Developer girdileri ve kayıtlar aynı
+    System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_8() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 517
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] O-9: Foreman retry — 1. çağrı hata, 2. çağrı aynı girdiyle; olaylarda aynı adımın 2. çağrısı olarak görünür
+    durum: beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] O-10: Foreman iki kez hata → görev biter: Planner/Developer çağrılmaz, dosya ve denetim kaydı YAZILMAZ (Main ile aynı), hafızaya yazılmaz
+    durum: beklenen <ForemanFailed>, gelen <InvalidOutputDirectory>
+[KALDI] O-11: Planner iki kez hata → Developer çağrılmaz, dosya/denetim yok; hafızada yalnızca Foreman kaydı
+    durum: beklenen <PlannerFailed>, gelen <InvalidOutputDirectory>
+[KALDI] O-12: BuildValidator her denemede gerçekten çağrılır; derleme hatasında dosya yazılmaz, denetim [B1] içerir
+    karar: beklenen <Fail>, gelen <>
+[KALDI] O-13: olay sırası (PASS) gerçek çağrı sırasını izler; kapı kararı yalnızca işlem sonunda (IsFinalResult) bildirilir
+    olay sırası: beklenen <Run:Started:0 Foreman:Started:0 Foreman:Succeeded:0 Planner:Started:0 Planner:Succeeded:0 Developer:Started:1 Developer:Succeeded:1 Sast:Started:1 Sast:Succeeded:1 BuildValidation:Started:1 BuildValidation:Succeeded:1 Security:Started:1 Security:Succeeded:1 Reviewer:Started:1 Reviewer:Succeeded:1 Gate:Succeeded:1 Publish:Succeeded:0 Audit:Succeeded:0 Run:Succeeded:0>, gelen <>
+[KALDI] O-14: deneme numaraları — [B1] sonrası 2. deneme; Developer retry aynı denemede kalır (Call=2)
+    System.NullReferenceException: Object reference not set to an instance of an object.
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_14() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 595
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] O-15: geçersiz girdi — boş, boşluk ve 'exit' hiçbir ajana gönderilmez (Main ile aynı)
+    'exit': beklenen <InvalidInput>, gelen <InvalidOutputDirectory>
+[GEÇTİ] O-16: çıktı klasörü bir proje klasörünün içindeyse (veya göreli yol) çalıştırma başlamaz, hiçbir dosya yazılmaz
+[KALDI] O-17: aynı anda ikinci çalıştırma reddedilir (Busy) ve hiçbir ajanı çağırmaz; ilk çalıştırma bitince kilit açılır
+    ilk çalıştırma sürüyor
+[KALDI] O-18: ajan istisnası programı kapatmaz → Crashed; denetim yazılmaz; kilit açılır; sarmalayıcı istisnayı değiştirmeden iletir
+    durum: beklenen <Crashed>, gelen <InvalidOutputDirectory>
+[KALDI] O-19: denetim raporu aynı klasörde ekleme yapar; önceki görev bölümü bayt bayt korunur
+    System.ArgumentException: The value cannot be an empty string. (Parameter 'path')
+   at System.ArgumentException.ThrowNullOrEmptyException(String argument, String paramName)
+   at System.IO.File.Validate(String path, Encoding encoding)
+   at System.IO.File.ReadAllText(String path, Encoding encoding)
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_19() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 665
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] O-20: FAIL sonrası önceden yazılmış onaylı dosyalar korunur (çekirdeğin davranışı orkestratörde de geçerli)
+    System.IO.FileNotFoundException: Could not find file '/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay/AppData/Local/Temp/foreman-apptest-da10348d55274dc68534b9b231fbbae9/Generated_Library.cs'.
+File name: '/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay/AppData/Local/Temp/foreman-apptest-da10348d55274dc68534b9b231fbbae9/Generated_Library.cs'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)
+   at System.IO.File.ReadAllBytes(String path)
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_20() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 675
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] P-1: AttemptSummary — kaydı olmayan adım 'Çalışmadı' (NotRun) gösterilir, asla 'Geçti' değil ([B1] denemesinde Security/Reviewer)
+    System.NullReferenceException: Object reference not set to an instance of an object.
+   at ForemanAppTests.TestRunner.<>c.<PresentationTests>b__33_0() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 690
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] P-2: AttemptSummary — BuildValidation kaydı yoksa NotRun; SAST engelleyici → Failed
+    System.NullReferenceException: Object reference not set to an instance of an object.
+   at ForemanAppTests.TestRunner.<>c.<PresentationTests>b__33_1() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 704
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[GEÇTİ] P-3: CodeSections çekirdeğin CodeFenceParser'ı ile C# ve SQL'i ayırır
+[KALDI] P-4: RunHistoryStore — yalnızca ekleme; bozuk satır atlanır ve sayılır; Dashboard sayıları gerçek kayıtlardan
+    tamamlanan: beklenen <2>, gelen <0>
+[GEÇTİ] P-5: ConsoleCapture — iş parçacıkları arasında kayıpsız; Drain yalnızca yeni metni verir
+[GEÇTİ] P-6: AppSettings — bozuk ayar dosyası varsayılana döner ve dosyayı silmez; kayıt/yükleme Türkçe yol korunur
+[GEÇTİ] W-1: canlı akış — olayların HER ara noktasında kapı satırı sonuç göstermez (PASS/FAIL yok), çalışan adım 'Çalışıyor'
+[KALDI] W-2: canlı akış — Planner başladığında Foreman 'Tamamlandı', Planner 'Çalışıyor', deneme grubu henüz yok
+    Foreman: beklenen <Succeeded>, gelen <Pending>
+[KALDI] W-3: bitmiş akış [B1]→PASS — 1. denemede Security/Reviewer 'Çalışmadı', kapı FAIL [B1]; 2. deneme PASS; dosyalar yazıldı, denetim eklendi
+    grup yok: Deneme 1 / Hazırlık,Sonuç
+[KALDI] W-4: Foreman iki kez hata — Foreman 'Hata' (2 çağrı), Planner 'Çalışmadı', deneme grubu yok; denetim 'Yazılmadı' ve nedeni; çekirdeğin hata metni gösterilir
+    Foreman: NotRun 0
+[KALDI] W-5: Developer retry — aynı denemede kalır; satır 'Tamamlandı' ve 'yeniden denendi' notu, çağrı sayısı 2
+    grup yok: Deneme 1 / Hazırlık,Sonuç
+[KALDI] W-6: bitmiş akışta kesin kaynak çekirdeğin kaydıdır — olaylar eksik olsa da satırlar AttemptRecord'dan gelir
+    iki deneme (kayıttan): beklenen <2>, gelen <0>
+[KALDI] W-7: rozet — çalışırken IsRunning ve başlangıç zamanı; bitince karar metni
+    bitmiş rozet: Başlatılmadı
+[KALDI] W-8: Yeni Görev kuralları — boş/exit/çalışırken/geçersiz klasörde çalıştırılamaz; geçerli klasör ve metinle çalıştırılabilir
+    geçerli klasör
+[KALDI] W-9: RunLogWriter — üretilen dosya adlarına, .cs uzantısına ve proje klasörlerine yazmaz; geçerli yere yazar
+    geçerli kayıt: Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.
+[KALDI] RC-1: RunCoordinator — çalıştırma tamamlanır, oturum biter, geçmişe 1 kayıt eklenir, ham günlük yeni çalıştırmada sıfırlanır
+    durum: beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] RC-2: RunCoordinator — çalışırken ikinci başlatma null döner, hiçbir ajan çağrılmaz, mevcut oturum değişmez
+    çalışıyor
+[KALDI] RC-3: RunCoordinator — pipeline çağıran iş parçacığında değil arka planda çalışır (arayüz kilitlenmez)
+    ajan iş parçacığı -1, çağıran 1
+[KALDI] RC-4: RunCoordinator — geçmiş yazılamazsa HistoryError bildirilir, çalıştırma sonucu yine döner
+    durum: beklenen <Completed>, gelen <InvalidOutputDirectory>
+[KALDI] OP-1: PASS — 'Onaylı' sürüm çekirdeğin YAZDIĞI dosyanın içeriğiyle birebir aynı (C# ve SQL); şerit yok; varsayılan seçim onaylı
+    System.InvalidOperationException: Sequence contains no matching element
+   at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at ForemanAppTests.TestRunner.<>c.<OutputTests>b__40_0() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1014
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] OP-2: FAIL — onaylı sürüm YOK; tüm denemeler 'ONAYLANMAMIŞ' şeritli; kopyalama başlığı C#'ta // ve SQL'de -- ile başlar
+    karar: beklenen <Fail>, gelen <>
+[KALDI] OP-3: [B1]→PASS — 1. deneme onaylanmamış (FAIL), 2. deneme ve 'Onaylı' sürüm onaylı
+    sürümler
+[KALDI] OP-4: PASS ama dosya sonradan silinmiş — onaylı sürüm çekirdeğin onayladığı metinden gösterilir ve bu açıkça belirtilir
+    System.InvalidOperationException: Sequence contains no matching element
+   at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at ForemanAppTests.TestRunner.<>c.<OutputTests>b__40_3() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1047
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] OP-5: kod yoksa açık mesaj — Developer hatası 'Kod üretilmedi' + çekirdeğin hata metni; Foreman hatasında sürüm yok; çalışırken bekleme mesajı
+    System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at ForemanAppTests.TestRunner.<>c.<OutputTests>b__40_4() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1054
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[GEÇTİ] OP-6: kapsam notları — C#: BCL + List<T>, veritabanına bağlanmaz; SQL: yalnızca CREATE TABLE şeması, çalıştırılmaz
+[GEÇTİ] TK-1: renklendirme belirteçleri metni boşluksuz/örtüşmesiz kapsar ve birleştirince girdinin AYNISI olur (CRLF, Türkçe, kapanmamış metin dahil)
+[KALDI] AU-1: Derleme Doğrulama [B1]→PASS — 1. deneme 'Başarısız', CS0103 tanısı konumuyla, açıklaması ve [B1] satırı; 2. deneme tutarlı, [B0]
+    System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
+   at System.Collections.Generic.List`1.get_Item(Int32 index)
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_0() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1114
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] AU-2: Derleme Doğrulama — doğrulama kaydı yoksa 'Çalışmadı' ve nedeni (asla 'geçti' değil); çalışırken/boşken mesaj
+    System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_1() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1128
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[GEÇTİ] AU-3: kod ve gerekçe katalogları çekirdekle eşleşir — katalogdaki her kod çekirdekte üretilir; çekirdeğin ürettiği her BV kodu ve [X#] etiketi katalogda açıklanır
+[KALDI] AU-4: Güvenlik Denetimi SAST FAIL — engelleyici CWE-89 bulgusu, kapı gerekçesi [R4] açıklamasıyla; Reviewer PASS olsa da karar FAIL; nihai gerekçeler çekirdekle aynı
+    System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
+   at System.Collections.Generic.List`1.get_Item(Int32 index)
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_3() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1149
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] AU-5: Güvenlik Denetimi — kod parçaları ve Security/Reviewer metinleri çekirdeğin AuditRedactor'ı ile AYNEN maskelenir (çekirdeğin tanıdığı 'password = "…"' değeri gösterilmez)
+    System.NullReferenceException: Object reference not set to an instance of an object.
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_4() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1166
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[KALDI] AU-6: denetim raporu — ekran dosyayı yalnızca okur (bayt değişmez), görev sayısı doğru; Foreman hatasında 'eklenmedi' notu; büyük dosyada son kısım
+    System.IO.FileNotFoundException: Could not find file '/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay/AppData/Local/Temp/foreman-apptest-0f3bc2dd9116431c9395eaa424eae06e/Security_Audit_Report.md'.
+File name: '/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay/AppData/Local/Temp/foreman-apptest-0f3bc2dd9116431c9395eaa424eae06e/Security_Audit_Report.md'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)
+   at System.IO.File.ReadAllBytes(String path)
+   at ForemanAppTests.TestRunner.Sha(String path) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1105
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_5() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1187
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+[GEÇTİ] DB-1: Genel Bakış — geçmiş yoksa HİÇBİR sayı uydurulmaz: tüm değerler '—', son çalıştırma yok, kaynak dosya belirtilir
+[KALDI] DB-2: Genel Bakış — metrikler gerçek kayıtlardan: 3 çalıştırma (PASS, FAIL[B1]×2, Foreman hatası), son çalıştırmalar en yeni üstte
+    pass: beklenen <1>, gelen <0>
+[GEÇTİ] DB-3: Genel Bakış — farklı çekirdekle yapılmış kayıt işaretlenir; bozuk satır uyarısı gösterilir
+[GEÇTİ] ST-1: Ayarlar — çekirdek SHA-256 ve işaretler CoreInfo ile aynı; sabit değerler salt okunur açıklamasıyla; geçersiz klasör işaretlenir
+[KALDI] H-1: Main ↔ orkestratör (sahte LM sunucusu, gerçek ajanlar): PASS — model istekleri, konsol, dosyalar aynı
+    istek sayısı: beklenen <5>, gelen <0>
+[KALDI] H-2: Main ↔ orkestratör: derleme hatası [B1] → düzeltme → PASS
+    istek sayısı: beklenen <6>, gelen <0>
+[KALDI] H-3: Main ↔ orkestratör: Reviewer iki kez FAIL → FAIL, dosya yok
+    istek sayısı: beklenen <8>, gelen <0>
+[KALDI] H-4: Main ↔ orkestratör: Foreman sunucu hatası (500) iki kez → görev biter, denetim yazılmaz
+    istek sayısı: beklenen <2>, gelen <0>
+[KALDI] H-5: Main ↔ orkestratör: Planner 1 kez 500 sonra başarılı (retry) → PASS
+    istek sayısı: beklenen <6>, gelen <0>
+[KALDI] H-6: Main ↔ orkestratör: Developer iki kez 500 → ERROR, dosya yok
+    istek sayısı: beklenen <4>, gelen <0>
+[KALDI] H-7: uçtan uca arayüz yolu (gerçek ajanlar + sahte LM): RunCoordinator → orkestratör → sunucular; [B1]→PASS akışı tüm ekran modellerinde çekirdekle tutarlı
+    senaryonun tamamı tüketildi: beklenen <0>, gelen <6>
+[GEÇTİ] Z-1: test çalıştırması depo klasörlerine Generated_* veya denetim raporu bırakmadı
+
+Toplam: 79 | Geçen: 26 | Kalan: 53 | Atlanan: 0
+  [KALDI] O-1: PASS akışı — ajan sırası, Foreman/Planner/Developer girdileri Main ile birebir; dosyalar ve denetim yazılır: durum: beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-2: ProjectMemory kayıtları Main ile aynı metin ve sırada (model isteklerindeki hafıza bağlamı aynı kalır): System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
+   at System.Collections.Generic.List`1.get_Item(Int32 index)
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_1() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 493
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] O-3: kalite döngüsü eşdeğerliği — PASS: orkestratör ile Main'in doğrudan çekirdek çağrısı aynı kayıtları ve ajan girdilerini üretir: PASS durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-4: eşdeğerlik — derleme hatası [B1] sonra düzeltme: Security/Reviewer 1. denemede atlanır, 2. deneme girdisi aynı: B1→PASS durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-5: eşdeğerlik — SAST engelleyici bulgu (iki denemede de) → FAIL: SAST durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-6: eşdeğerlik — Reviewer iki kez FAIL → FAIL, deneme sınırı 2: Reviewer FAIL durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-7: eşdeğerlik — Developer iki kez hata (retry dahil) → ERROR, döngü erken biter: Developer ERROR durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-8: eşdeğerlik — Security iki kez hata → ERROR: Security ERROR durum (Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.): beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-8b: sarmalayıcılar ajan çıktısını hiç değiştirmez (baştaki/sondaki boşluk ve satır sonları dahil) — Planner/Developer girdileri ve kayıtlar aynı: System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_8() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 517
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] O-9: Foreman retry — 1. çağrı hata, 2. çağrı aynı girdiyle; olaylarda aynı adımın 2. çağrısı olarak görünür: durum: beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-10: Foreman iki kez hata → görev biter: Planner/Developer çağrılmaz, dosya ve denetim kaydı YAZILMAZ (Main ile aynı), hafızaya yazılmaz: durum: beklenen <ForemanFailed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-11: Planner iki kez hata → Developer çağrılmaz, dosya/denetim yok; hafızada yalnızca Foreman kaydı: durum: beklenen <PlannerFailed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-12: BuildValidator her denemede gerçekten çağrılır; derleme hatasında dosya yazılmaz, denetim [B1] içerir: karar: beklenen <Fail>, gelen <>
+  [KALDI] O-13: olay sırası (PASS) gerçek çağrı sırasını izler; kapı kararı yalnızca işlem sonunda (IsFinalResult) bildirilir: olay sırası: beklenen <Run:Started:0 Foreman:Started:0 Foreman:Succeeded:0 Planner:Started:0 Planner:Succeeded:0 Developer:Started:1 Developer:Succeeded:1 Sast:Started:1 Sast:Succeeded:1 BuildValidation:Started:1 BuildValidation:Succeeded:1 Security:Started:1 Security:Succeeded:1 Reviewer:Started:1 Reviewer:Succeeded:1 Gate:Succeeded:1 Publish:Succeeded:0 Audit:Succeeded:0 Run:Succeeded:0>, gelen <>
+  [KALDI] O-14: deneme numaraları — [B1] sonrası 2. deneme; Developer retry aynı denemede kalır (Call=2): System.NullReferenceException: Object reference not set to an instance of an object.
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_14() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 595
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] O-15: geçersiz girdi — boş, boşluk ve 'exit' hiçbir ajana gönderilmez (Main ile aynı): 'exit': beklenen <InvalidInput>, gelen <InvalidOutputDirectory>
+  [KALDI] O-17: aynı anda ikinci çalıştırma reddedilir (Busy) ve hiçbir ajanı çağırmaz; ilk çalıştırma bitince kilit açılır: ilk çalıştırma sürüyor
+  [KALDI] O-18: ajan istisnası programı kapatmaz → Crashed; denetim yazılmaz; kilit açılır; sarmalayıcı istisnayı değiştirmeden iletir: durum: beklenen <Crashed>, gelen <InvalidOutputDirectory>
+  [KALDI] O-19: denetim raporu aynı klasörde ekleme yapar; önceki görev bölümü bayt bayt korunur: System.ArgumentException: The value cannot be an empty string. (Parameter 'path')
+   at System.ArgumentException.ThrowNullOrEmptyException(String argument, String paramName)
+   at System.IO.File.Validate(String path, Encoding encoding)
+   at System.IO.File.ReadAllText(String path, Encoding encoding)
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_19() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 665
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] O-20: FAIL sonrası önceden yazılmış onaylı dosyalar korunur (çekirdeğin davranışı orkestratörde de geçerli): System.IO.FileNotFoundException: Could not find file '/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay/AppData/Local/Temp/foreman-apptest-da10348d55274dc68534b9b231fbbae9/Generated_Library.cs'.
+File name: '/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay/AppData/Local/Temp/foreman-apptest-da10348d55274dc68534b9b231fbbae9/Generated_Library.cs'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)
+   at System.IO.File.ReadAllBytes(String path)
+   at ForemanAppTests.TestRunner.<>c.<OrchestratorTests>b__32_20() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 675
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] P-1: AttemptSummary — kaydı olmayan adım 'Çalışmadı' (NotRun) gösterilir, asla 'Geçti' değil ([B1] denemesinde Security/Reviewer): System.NullReferenceException: Object reference not set to an instance of an object.
+   at ForemanAppTests.TestRunner.<>c.<PresentationTests>b__33_0() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 690
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] P-2: AttemptSummary — BuildValidation kaydı yoksa NotRun; SAST engelleyici → Failed: System.NullReferenceException: Object reference not set to an instance of an object.
+   at ForemanAppTests.TestRunner.<>c.<PresentationTests>b__33_1() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 704
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] P-4: RunHistoryStore — yalnızca ekleme; bozuk satır atlanır ve sayılır; Dashboard sayıları gerçek kayıtlardan: tamamlanan: beklenen <2>, gelen <0>
+  [KALDI] W-2: canlı akış — Planner başladığında Foreman 'Tamamlandı', Planner 'Çalışıyor', deneme grubu henüz yok: Foreman: beklenen <Succeeded>, gelen <Pending>
+  [KALDI] W-3: bitmiş akış [B1]→PASS — 1. denemede Security/Reviewer 'Çalışmadı', kapı FAIL [B1]; 2. deneme PASS; dosyalar yazıldı, denetim eklendi: grup yok: Deneme 1 / Hazırlık,Sonuç
+  [KALDI] W-4: Foreman iki kez hata — Foreman 'Hata' (2 çağrı), Planner 'Çalışmadı', deneme grubu yok; denetim 'Yazılmadı' ve nedeni; çekirdeğin hata metni gösterilir: Foreman: NotRun 0
+  [KALDI] W-5: Developer retry — aynı denemede kalır; satır 'Tamamlandı' ve 'yeniden denendi' notu, çağrı sayısı 2: grup yok: Deneme 1 / Hazırlık,Sonuç
+  [KALDI] W-6: bitmiş akışta kesin kaynak çekirdeğin kaydıdır — olaylar eksik olsa da satırlar AttemptRecord'dan gelir: iki deneme (kayıttan): beklenen <2>, gelen <0>
+  [KALDI] W-7: rozet — çalışırken IsRunning ve başlangıç zamanı; bitince karar metni: bitmiş rozet: Başlatılmadı
+  [KALDI] W-8: Yeni Görev kuralları — boş/exit/çalışırken/geçersiz klasörde çalıştırılamaz; geçerli klasör ve metinle çalıştırılabilir: geçerli klasör
+  [KALDI] W-9: RunLogWriter — üretilen dosya adlarına, .cs uzantısına ve proje klasörlerine yazmaz; geçerli yere yazar: geçerli kayıt: Seçilen klasör bir .NET proje/çözüm klasörünün içinde (/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay). Üretilen .cs dosyası o projenin derlemesine karışabilir; proje klasörlerinin dışında bir klasör seçin.
+  [KALDI] RC-1: RunCoordinator — çalıştırma tamamlanır, oturum biter, geçmişe 1 kayıt eklenir, ham günlük yeni çalıştırmada sıfırlanır: durum: beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] RC-2: RunCoordinator — çalışırken ikinci başlatma null döner, hiçbir ajan çağrılmaz, mevcut oturum değişmez: çalışıyor
+  [KALDI] RC-3: RunCoordinator — pipeline çağıran iş parçacığında değil arka planda çalışır (arayüz kilitlenmez): ajan iş parçacığı -1, çağıran 1
+  [KALDI] RC-4: RunCoordinator — geçmiş yazılamazsa HistoryError bildirilir, çalıştırma sonucu yine döner: durum: beklenen <Completed>, gelen <InvalidOutputDirectory>
+  [KALDI] OP-1: PASS — 'Onaylı' sürüm çekirdeğin YAZDIĞI dosyanın içeriğiyle birebir aynı (C# ve SQL); şerit yok; varsayılan seçim onaylı: System.InvalidOperationException: Sequence contains no matching element
+   at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at ForemanAppTests.TestRunner.<>c.<OutputTests>b__40_0() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1014
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] OP-2: FAIL — onaylı sürüm YOK; tüm denemeler 'ONAYLANMAMIŞ' şeritli; kopyalama başlığı C#'ta // ve SQL'de -- ile başlar: karar: beklenen <Fail>, gelen <>
+  [KALDI] OP-3: [B1]→PASS — 1. deneme onaylanmamış (FAIL), 2. deneme ve 'Onaylı' sürüm onaylı: sürümler
+  [KALDI] OP-4: PASS ama dosya sonradan silinmiş — onaylı sürüm çekirdeğin onayladığı metinden gösterilir ve bu açıkça belirtilir: System.InvalidOperationException: Sequence contains no matching element
+   at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at ForemanAppTests.TestRunner.<>c.<OutputTests>b__40_3() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1047
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] OP-5: kod yoksa açık mesaj — Developer hatası 'Kod üretilmedi' + çekirdeğin hata metni; Foreman hatasında sürüm yok; çalışırken bekleme mesajı: System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at ForemanAppTests.TestRunner.<>c.<OutputTests>b__40_4() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1054
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] AU-1: Derleme Doğrulama [B1]→PASS — 1. deneme 'Başarısız', CS0103 tanısı konumuyla, açıklaması ve [B1] satırı; 2. deneme tutarlı, [B0]: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
+   at System.Collections.Generic.List`1.get_Item(Int32 index)
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_0() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1114
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] AU-2: Derleme Doğrulama — doğrulama kaydı yoksa 'Çalışmadı' ve nedeni (asla 'geçti' değil); çalışırken/boşken mesaj: System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_1() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1128
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] AU-4: Güvenlik Denetimi SAST FAIL — engelleyici CWE-89 bulgusu, kapı gerekçesi [R4] açıklamasıyla; Reviewer PASS olsa da karar FAIL; nihai gerekçeler çekirdekle aynı: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
+   at System.Collections.Generic.List`1.get_Item(Int32 index)
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_3() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1149
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] AU-5: Güvenlik Denetimi — kod parçaları ve Security/Reviewer metinleri çekirdeğin AuditRedactor'ı ile AYNEN maskelenir (çekirdeğin tanıdığı 'password = "…"' değeri gösterilmez): System.NullReferenceException: Object reference not set to an instance of an object.
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_4() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1166
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] AU-6: denetim raporu — ekran dosyayı yalnızca okur (bayt değişmez), görev sayısı doğru; Foreman hatasında 'eklenmedi' notu; büyük dosyada son kısım: System.IO.FileNotFoundException: Could not find file '/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay/AppData/Local/Temp/foreman-apptest-0f3bc2dd9116431c9395eaa424eae06e/Security_Audit_Report.md'.
+File name: '/tmp/claude-0/-home-claude/a8326464-de1a-5d38-8d06-9689265a3bfe/scratchpad/repro/Berkay/AppData/Local/Temp/foreman-apptest-0f3bc2dd9116431c9395eaa424eae06e/Security_Audit_Report.md'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)
+   at System.IO.File.ReadAllBytes(String path)
+   at ForemanAppTests.TestRunner.Sha(String path) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1105
+   at ForemanAppTests.TestRunner.<>c.<AuditTests>b__42_5() in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 1187
+   at ForemanAppTests.TestRunner.T(String name, Action body) in /home/claude/foreman/ForemanAppTests/TestRunner.cs:line 86
+  [KALDI] DB-2: Genel Bakış — metrikler gerçek kayıtlardan: 3 çalıştırma (PASS, FAIL[B1]×2, Foreman hatası), son çalıştırmalar en yeni üstte: pass: beklenen <1>, gelen <0>
+  [KALDI] H-1: Main ↔ orkestratör (sahte LM sunucusu, gerçek ajanlar): PASS — model istekleri, konsol, dosyalar aynı: istek sayısı: beklenen <5>, gelen <0>
+  [KALDI] H-2: Main ↔ orkestratör: derleme hatası [B1] → düzeltme → PASS: istek sayısı: beklenen <6>, gelen <0>
+  [KALDI] H-3: Main ↔ orkestratör: Reviewer iki kez FAIL → FAIL, dosya yok: istek sayısı: beklenen <8>, gelen <0>
+  [KALDI] H-4: Main ↔ orkestratör: Foreman sunucu hatası (500) iki kez → görev biter, denetim yazılmaz: istek sayısı: beklenen <2>, gelen <0>
+  [KALDI] H-5: Main ↔ orkestratör: Planner 1 kez 500 sonra başarılı (retry) → PASS: istek sayısı: beklenen <6>, gelen <0>
+  [KALDI] H-6: Main ↔ orkestratör: Developer iki kez 500 → ERROR, dosya yok: istek sayısı: beklenen <4>, gelen <0>
+  [KALDI] H-7: uçtan uca arayüz yolu (gerçek ajanlar + sahte LM): RunCoordinator → orkestratör → sunucular; [B1]→PASS akışı tüm ekran modellerinde çekirdekle tutarlı: senaryonun tamamı tüketildi: beklenen <0>, gelen <6>

@@ -1,0 +1,13 @@
+# .NET derleme çıktıları
+bin/
+obj/
+Publish/
+*.user
+*.suo
+.vs/
+.vscode/
+# Yerel test/çalıştırma artıkları
+derleme.txt
+test_148.txt
+test_app.txt
+*.log

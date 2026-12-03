@@ -1,0 +1,75 @@
+== hash
+ProjectForeman/Program.cs: OK
+ForemanTests/TestRunner.cs: OK
+ProjectForeman/ProjectForeman.csproj: OK
+ForemanTests/ForemanTests.csproj: OK
+    0 Warning(s)
+    0 Error(s)
+ForemanTests exit=0
+Toplam: 148 | Geçen: 148 | Kalan: 0
+== baseline'a göre değişen/silinen dosyalar:
+  (yok)
+== yeni dosyalar:
+./ForemanAppTests/FakeLmHandler.cs
+./ForemanAppTests/Fixtures.cs
+./ForemanAppTests/ForemanAppTests.csproj
+./ForemanAppTests/TestRunner.cs
+./ProjectForeman.App/Events/PipelineEvent.cs
+./ProjectForeman.App/Events/StepObserver.cs
+./ProjectForeman.App/History/RunHistoryStore.cs
+./ProjectForeman.App/Logging/ConsoleCapture.cs
+./ProjectForeman.App/Logging/RunLogWriter.cs
+./ProjectForeman.App/Orchestration/ForemanOrchestrator.cs
+./ProjectForeman.App/Orchestration/RunOutcome.cs
+./ProjectForeman.App/Presentation/AttemptSummary.cs
+./ProjectForeman.App/Presentation/AuditPresenter.cs
+./ProjectForeman.App/Presentation/CodeCatalog.cs
+./ProjectForeman.App/Presentation/CodeSections.cs
+./ProjectForeman.App/Presentation/DashboardPresenter.cs
+./ProjectForeman.App/Presentation/OutputPresenter.cs
+./ProjectForeman.App/Presentation/RunCoordinator.cs
+./ProjectForeman.App/Presentation/RunSession.cs
+./ProjectForeman.App/Presentation/ShellPresenter.cs
+./ProjectForeman.App/Presentation/TaskPresenter.cs
+./ProjectForeman.App/Presentation/ViewModels/AuditViewModels.cs
+./ProjectForeman.App/Presentation/ViewModels/DashboardViewModels.cs
+./ProjectForeman.App/Presentation/ViewModels/OutputViewModels.cs
+./ProjectForeman.App/Presentation/ViewModels/ShellViewModels.cs
+./ProjectForeman.App/Presentation/ViewModels/SyntaxTokenizer.cs
+./ProjectForeman.App/Presentation/ViewModels/TaskViewModels.cs
+./ProjectForeman.App/Presentation/ViewModels/WorkflowViewModels.cs
+./ProjectForeman.App/Presentation/WorkflowPresenter.cs
+./ProjectForeman.App/ProjectForeman.App.csproj
+./ProjectForeman.App/Settings/AppSettings.cs
+./ProjectForeman.App/Settings/CoreInfo.cs
+./ProjectForeman.App/Settings/LmStudioProbe.cs
+./ProjectForeman.App/Settings/OutputDirectoryPolicy.cs
+./ProjectForeman.WinForms/Controls/CardPanel.cs
+./ProjectForeman.WinForms/Controls/CodeView.cs
+./ProjectForeman.WinForms/Controls/FlatButton.cs
+./ProjectForeman.WinForms/Controls/InputFrame.cs
+./ProjectForeman.WinForms/Controls/MetricCard.cs
+./ProjectForeman.WinForms/Controls/PipelineStrip.cs
+./ProjectForeman.WinForms/Controls/SegmentedControl.cs
+./ProjectForeman.WinForms/Controls/SidebarButton.cs
+./ProjectForeman.WinForms/Controls/StatusBadge.cs
+./ProjectForeman.WinForms/Controls/StepList.cs
+./ProjectForeman.WinForms/Controls/SyntaxHighlighter.cs
+./ProjectForeman.WinForms/Program.cs
+./ProjectForeman.WinForms/ProjectForeman.WinForms.csproj
+./ProjectForeman.WinForms/Services/AppHost.cs
+./ProjectForeman.WinForms/Shell/PageView.cs
+./ProjectForeman.WinForms/Shell/ShellForm.cs
+./ProjectForeman.WinForms/Theme/Dpi.cs
+./ProjectForeman.WinForms/Theme/Draw.cs
+./ProjectForeman.WinForms/Theme/GridStyle.cs
+./ProjectForeman.WinForms/Theme/NativeTheme.cs
+./ProjectForeman.WinForms/Theme/Palette.cs
+./ProjectForeman.WinForms/Theme/UiFonts.cs
+./ProjectForeman.WinForms/Views/BuildValidationView.cs
+./ProjectForeman.WinForms/Views/CodeOutputView.cs
+./ProjectForeman.WinForms/Views/DashboardView.cs
+./ProjectForeman.WinForms/Views/NewTaskView.cs
+./ProjectForeman.WinForms/Views/SecurityAuditView.cs
+./ProjectForeman.WinForms/Views/SettingsView.cs
+./ProjectForeman.WinForms/Views/WorkflowView.cs

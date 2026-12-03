@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Project Foreman masaüstü arayüzü (Windows). Pipeline'a yalnızca ProjectForeman.App üzerinden erişir;
+       çekirdeğe (ProjectForeman) doğrudan referans vermez. Görsel amaçlı NuGet paketi kullanılmaz. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>ProjectForeman.WinForms</RootNamespace>
+    <AssemblyName>ProjectForeman.WinForms</AssemblyName>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ProjectForeman.App/ProjectForeman.App.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Yeni projelerin kendi testleri. Mevcut ForemanTests (148) bu projeden bağımsızdır ve değiştirilmez. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseAppHost>false</UseAppHost>
+    <RootNamespace>ForemanAppTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ProjectForeman.App/ProjectForeman.App.csproj" />
+  </ItemGroup>
+</Project>

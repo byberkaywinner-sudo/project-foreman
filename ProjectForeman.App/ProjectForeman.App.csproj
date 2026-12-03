@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Uygulama katmanı: A paketi çekirdeğini (ProjectForeman) yalnızca public API'si üzerinden kullanır.
+       Çekirdeğe Compile Include ile DEĞİL, ProjectReference ile bağlanır: böylece internal GateDecision
+       kurucusu bu katmandan ve arayüzden erişilemez (kapı kararı taklit edilemez). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>ProjectForeman.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ProjectForeman/ProjectForeman.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Otomatik arayüz üretici (AppGen): Generated_Library.cs Roslyn SyntaxTree ile okunur. Çekirdeğin zaten kullandığı
+         Microsoft.CodeAnalysis.CSharp (aynı sürüm) — yeni bağımlılık değildir. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Üretilen masaüstü projesinin şablonları (.template: bu projede DERLENMEZ, yalnızca gömülür; ".cs.txt" adı MSBuild tarafından Çekçe (cs) kültürü sanılıyordu) -->
+    <EmbeddedResource Include="AppGen/Templates/*.template" LogicalName="ProjectForeman.App.AppGen.Templates.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Çekirdek kaynağının kendisi gömülür: arayüz ve testler hangi Program.cs sürümüne bağlı olunduğunu SHA-256 ile doğrular. -->
+    <EmbeddedResource Include="../ProjectForeman/Program.cs" LogicalName="ProjectForeman.App.CoreSource.Program.cs" />
+  </ItemGroup>
+</Project>

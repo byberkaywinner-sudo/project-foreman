@@ -1,0 +1,184 @@
+[GEÇTİ] Reviewer: PASS biçimleri
+[GEÇTİ] Reviewer: olumsuz biçimler asla PASS olmaz
+[GEÇTİ] Reviewer: boş/belirsiz/çelişkili => UNDECIDED
+[GEÇTİ] Reviewer: PASS + açıklama satırı (olumsuz işaret yoksa) PASS
+[GEÇTİ] Reviewer: kanonik çıktı idempotent
+[GEÇTİ] Gate #1: SAST engelleyici bulgu + Reviewer PASS => onay yok
+[GEÇTİ] Gate #2: SAST temiz + Reviewer FAIL => onay yok (override yok)
+[GEÇTİ] Gate #3: SAST hatası/kısmi tarama => onay yok
+[GEÇTİ] Gate #4: Reviewer boş/geçersiz => onay yok
+[GEÇTİ] Gate: yalnızca temiz tarama + PASS => Pass
+[GEÇTİ] Gate: önemi çözümlenemeyen bulgu engelleyici sayılır
+[GEÇTİ] Orkestrasyon #5: bulgu -> düzeltme -> temiz tarama + PASS => onay ve dosya
+[GEÇTİ] Orkestrasyon #6: son deneme hâlâ başarısız => dosya yok
+[GEÇTİ] Orkestrasyon #7: Security/Reviewer hatası => dosya yok
+[GEÇTİ] Orkestrasyon #8: 2. Developer denemesi hata => 1. deneme kodu kaydedilmez
+[GEÇTİ] Orkestrasyon: SAST motoru istisna fırlatırsa => ERROR
+[GEÇTİ] Orkestrasyon: Developer 1. denemede hata => kayıt oluşur, ERROR
+[GEÇTİ] CWE-256 #9: bir yerde KDF varken başka kullanım noktası bastırılmaz
+[GEÇTİ] CWE-256 #10: SHA-256 tek başına güvenli sayılmaz
+[GEÇTİ] CWE-256: ParolaSha256 değişken adı hile olarak çalışmaz
+[GEÇTİ] CWE-256: yorum ve string içindeki KDF adı bastırmaz
+[GEÇTİ] CWE-256: yalnızca PasswordHasher alanı güvenli sayılmaz; gerçek çağrı sayılır
+[GEÇTİ] CWE-256: pwd/passwd adları ve tüm kullanım noktaları raporlanır
+[GEÇTİ] CWE-256: yerel KDF yardımcı metodu çağıran yer yanlış pozitif olmaz
+[GEÇTİ] SQL: Password VARCHAR bulgu, PasswordHash VARCHAR değil
+[GEÇTİ] SAST: yorum satırındaki SQLi/credential bulgu üretmez, kodda üretir
+[GEÇTİ] FileGenerator #12: onaysız karar mevcut onaylı dosyaları değiştirmez
+[GEÇTİ] FileGenerator: onay sonrası kod değiştirilirse (parmak izi) yazılmaz
+[GEÇTİ] FileGenerator: C#/SQL çiftinden biri eksikse hiçbiri yazılmaz, eski çift korunur
+[GEÇTİ] Audit #11: append-only, gizli bilgi maskeleme, FAIL 'yamalanmış' gösterilmez
+[GEÇTİ] Audit: ERROR görevi raporlanır ve dosya yazılmadı bilgisi içerir
+[GEÇTİ] KDF #1: BCrypt.Net tam nitelikli HashPassword/Verify => yanlış pozitif CWE-256 yok
+[GEÇTİ] KDF #1b: çıplak BCrypt.HashPassword yalnızca 'using BCrypt.Net;' bağlamında kabul edilir
+[GEÇTİ] KDF #2: BCryptPasswordHasher<T> (doğrulanamayan sınıf) güvenli sayılmaz, bulgu korunur ve açıklanır
+[GEÇTİ] KDF #2b: kod içinde tanımlı ama KDF içermeyen özel hasher => bulgu; gerçek KDF içeren yerel yardımcı => bulgu yok
+[GEÇTİ] KDF #3: bir metotta BCrypt.Net varken başka metottaki düz metin parola bastırılmaz
+[GEÇTİ] KDF #4: SHA-256 (HashData / Create+ComputeHash) tek başına KDF kabul edilmez
+[GEÇTİ] KDF #5: string literal ve yorumdaki sahte hash çağrıları gerçek kullanım sayılmaz
+[GEÇTİ] KDF: Argon2/SCrypt/KeyDerivation yalnızca bilinen API biçimlerinde tanınır, sınıf adı öneki yetmez
+[GEÇTİ] Self-healing: parola bulgusunda Developer talimatına yönerge eklenir, SQLi'da eklenmez
+[GEÇTİ] Normalizer #6: fenced C#/SQL/etiketsiz bloklar (başta/ortada/sonda) çıkarılır, bulgu satırları kalır
+[GEÇTİ] Normalizer #7: kapanmamış kod çiti kontrolsüz aktarılmaz
+[GEÇTİ] Normalizer #8: Markdown dışı uzun kod tekrarı çıkarılır (>=4 satır)
+[GEÇTİ] Normalizer #8b: izole/belirsiz kod benzeri satırlar => kontrollü özet; bulgu satırı yoksa başarısız
+[GEÇTİ] Normalizer #9: çıktı hiçbir koşulda 4.000 karakteri aşmaz (başta uzun gereksiz içerik bulguları ezmez)
+[GEÇTİ] Normalizer #10: boş / yalnızca koddan oluşan yanıt => başarısız (sessiz 'bulgu yok' yok)
+[GEÇTİ] Orkestrasyon: Reviewer'a giden girdi <= 4.000 karakter ve kod içermez (SAST bulguları korunur)
+[GEÇTİ] Orkestrasyon #10: normalizasyon başarısız => ERROR, Reviewer çağrılmaz, dosya yazılmaz
+[GEÇTİ] Orkestrasyon: bilgi kaybıyla özetlenen Security raporunda Reviewer PASS olsa da PASS verilmez
+[GEÇTİ] Orkestrasyon #12: normal temiz görev + kısa Security raporu => PASS, rapor değişmeden Reviewer'a gider, dosyalar yazılır
+[GEÇTİ] Audit: normalizasyon notu raporda görünür
+[GEÇTİ] STMT-R1: aynı metotta güvenli hash + ayrı düz metin atama => düz metin satırı CWE-256
+[GEÇTİ] STMT-R2a: aynı ifadede güvenli hash sonucu + ayrı düz metin parola argümanı
+[GEÇTİ] STMT-R2b: aynı ifadede hash + ':' + düz metin parola birleştirme
+[GEÇTİ] STMT-R2c: nesne başlatıcıda PasswordHash=hash(...), Password=password
+[GEÇTİ] STMT-R3a: KDF yalnızca if dalında, diğer dalda düz metin saklama
+[GEÇTİ] STMT-R3b: süslü parantezsiz else dalında düz metin saklama
+[GEÇTİ] STMT-R4: KDF sonucu birden çok ara değişkenden geçse de araya karışan düz metin atama yakalanır
+[GEÇTİ] STMT-R5: BCrypt.Verify var ama ayrı düz metin parola karşılaştırması
+[GEÇTİ] STMT-R6: ScryptEncoder.Encode kullanılırken başka düz metin parola saklanır
+[GEÇTİ] STMT-R7: yerel KDF yardımcı metodu çağrısı + aynı metotta düz metin saklama
+[GEÇTİ] STMT-R8: bastırma daraltması — doğrulama/null/uzunluk ifadesi düz metin saklama içeriyorsa yok sayılmaz
+[GEÇTİ] STMT-R9: aynı metotta SHA-256 ile hash'lenmiş parola, BCrypt varlığıyla aklanmaz
+[GEÇTİ] STMT-R10: parola kopyalanıp düz metin saklanır (KDF yok) => kopya satırı yakalanır
+[GEÇTİ] STMT-G1: geçerli PBKDF2 (çok adımlı, ara byte[] değişkenli) => bulgu yok
+[GEÇTİ] STMT-G2: geçerli BCrypt (HashPassword + Verify + GenerateSalt) => bulgu yok
+[GEÇTİ] STMT-G3: geçerli PasswordHasher<T> (HashPassword + VerifyHashedPassword) => bulgu yok
+[GEÇTİ] STMT-G4: geçerli Argon2id => bulgu yok
+[GEÇTİ] STMT-G5: geçerli ScryptEncoder.Encode/Compare => bulgu yok
+[GEÇTİ] STMT-G6: yerel KDF yardımcı metodu (mevcut senaryo) + doğrulama => bulgu yok
+[GEÇTİ] STMT-G7: dar muafiyetler — null/Length/IsNullOrEmpty/confirm karşılaştırma/temizleme tek başına bulgu üretmez (KDF'li metot)
+[GEÇTİ] STMT-G8: KDF içermeyen metotta tüm düz metin kullanımlar yine raporlanır (mevcut davranış korunur)
+[GEÇTİ] STMT-G9: KDF sonucu (ara değişken) parola-adlı hedefe atanır => bulgu yok; düz metin atanırsa bulgu
+[GEÇTİ] STMT-R11: parola-adlı hedefe KDF dışı değer atanır (sol taraf tek başına aklanmaz)
+[GEÇTİ] STMT-G10: using (...) baş kısmında KDF + sonuç parola-adlı hedefe atanır => bulgu yok; gövdede düz metin varsa bulgu
+[GEÇTİ] STMT-G11: nesne başlatıcıda parola-adlı özelliğe KDF sonucu atanır (Name önce, Password sonra) => bulgu yok
+[GEÇTİ] STMT-G12: parola-adlı yerel ara değişken (pwdBytes) KDF'ye girer => bulgu yok; aynı değişken düz metin saklanmaz
+[GEÇTİ] STMT-A1: copy=password; HashPassword(copy); this.plain=copy => FAIL (hem kopya hem sızıntı satırı bulgu)
+[GEÇTİ] STMT-A2: string passwordHash = password; => adında Hash olsa da düz metin aktarımı bulgusu
+[GEÇTİ] STMT-A3: hash adlı takma ad sonradan saklanır => saklama satırı da bulgu (isim güveni aliası aklamaz)
+[GEÇTİ] STMT-A4: takma ad zinciri (a=password; b=a; saklama) yakalanır
+[GEÇTİ] STMT-A5: [koruma] takma ad yalnızca KDF'ye girerse / .Length ile kullanılırsa bulgu yok
+[GEÇTİ] STMT-A6: KDF'ye giren takma adın kopyası düz metin saklanırsa asıl kopya satırı da muaf olmaz
+[GEÇTİ] STMT-LIM2: [BİLİNEN SINIRLAMA] isim güveni: hash adlı hedefe parola tanımlayıcısı taşımayan kaynak atanırsa görülmez
+[GEÇTİ] FIN-A1: $"{password}" alana atanır => CWE-256 + FAIL
+[GEÇTİ] FIN-A2: _logger.LogInformation($"login pw={password}") => CWE-256 + FAIL
+[GEÇTİ] FIN-A3: verbatim interpolasyon $@ ve @$ delikleri analiz edilir
+[GEÇTİ] FIN-A4: [koruma] normal/verbatim string, char ve {{ }} kaçışı içindeki metin kod sayılmaz
+[GEÇTİ] FIN-A5: delik içinde iç içe string; sonraki metodun kapsamı bozulmaz
+[GEÇTİ] FIN-B1: HashPassword(Persist(password)) => parola KDF'den önce başka yere gider: CWE-256 + FAIL
+[GEÇTİ] FIN-B2: HashPassword(this.plain = password) => argüman içinde atama: CWE-256 + FAIL
+[GEÇTİ] FIN-B3: alias KDF içinde başka çağrıya sarılır: HashPassword(Log(copy)) => sızıntı
+[GEÇTİ] FIN-B4: [koruma] KDF içinde saf dönüşümler (GetBytes, Trim, Normalize, birleştirme, isimli argüman, cast) güvenli
+[GEÇTİ] FIN-C1: public void SetPasswordHash(string password) => this.PasswordHash = password; => CWE-256 + FAIL
+[GEÇTİ] FIN-C2: satırda 'salt' geçen expression-bodied düz metin kaydı => CWE-256
+[GEÇTİ] FIN-C3: aynı satırda hash adlı ve düz metin alan => düz metin alan raporlanır
+[GEÇTİ] FIN-C4: [koruma] KDF döndüren expression-bodied üye ve hash özelliği temiz
+[GEÇTİ] FIN-D1: Weak.Hash ile Strong.Hash aynı ad; w.Hash(password) güvenli sayılmaz
+[GEÇTİ] FIN-D2: ScryptEncoder kapsamdayken HtmlEncoder.Default.Encode(password) KDF değildir
+[GEÇTİ] FIN-D3: PasswordHasher<T> kodda varken ilgisiz alıcının .HashPassword( çağrısı KDF değildir
+[GEÇTİ] FIN-D4: KDF çağırıp düz metni döndüren yardımcı KDF sayılmaz
+[GEÇTİ] FIN-D5: yerel sahte 'Rfc2898DeriveBytes' sınıfı tanımlıysa gerçek PBKDF2 sayılmaz
+[GEÇTİ] FIN-D6: [koruma] gerçek API bağlamları temiz: alan/enjekte/yerel PasswordHasher, UserManager.PasswordHasher, ScryptEncoder alanı, statik ve arayüz üzerinden yerel KDF yardımcısı
+[GEÇTİ] FIN-E1: unhashedPassword / plainPassword / rawPassword / clearPassword güvenli isim sayılmaz
+[GEÇTİ] FIN-E2: pw ve userPass güçlü parola adı: düz metin saklama => CWE-256 + FAIL
+[GEÇTİ] FIN-E3: [koruma] bypass/passport/password tip adları ve API adları parola değeri sayılmaz
+[GEÇTİ] FIN-E4: [koruma] IPasswordHasher<User>.VerifyHashedPassword sonucu PasswordVerificationResult ile karşılaştırılır
+[GEÇTİ] FIN-E5: [koruma] arayüz ve sınıf adında Password geçen KDF servisi temiz (FIN-D6'dan taşındı)
+[GEÇTİ] FIN-E6: secret / pin zayıf ad: kesin CWE-256 değil, engelleyici olmayan belirsizlik bulgusu
+[GEÇTİ] FIN-F1: bildirimsiz yerel alias (string copy; copy = password;) sonraki saklama satırı da raporlanır
+[GEÇTİ] FIN-F2: [koruma] alias null yapılır / bellekten silinir => bulgu yok
+[GEÇTİ] FIN-F3: [koruma] alias doğrulamada (IsNullOrEmpty, confirm karşılaştırması, Length) => bulgu yok
+[GEÇTİ] FIN-F4: alias'ın güvenli kullanımları başka satırdaki sızıntıyı aklamaz
+[GEÇTİ] FIN-G1: [koruma] ThrowIfNullOrEmpty/WhiteSpace/ThrowIfNull ve Count/Any/Distinct().Count() doğrulamaları bulgu üretmez
+[GEÇTİ] FIN-G2: [koruma] KDF'siz, yalnızca doğrulama yapan metot (IsStrong) bulgu üretmez
+[GEÇTİ] FIN-G3: doğrulama + düz metin saklayan metot aklanmaz (imza muafiyeti kapanır)
+[GEÇTİ] FIN-G4: [koruma] tip bildirimi olan Identity API'leri (UserManager/SignInManager) parolayı kendisi hash'ler
+[GEÇTİ] FIN-G5: Identity çağrısı varken ayrı loglama aklanmaz; tip kanıtı yoksa isimle güvenilmez
+[GEÇTİ] FIN-G6: DTO/LoginRequest/positional record parola özelliği: kesin CWE-256 değil, engelleyici olmayan belirsizlik; varlık (User) kesin bulgu
+[GEÇTİ] FIN-H1: this.PasswordHash = GetInput(); => kesin CWE-256 değil, ayrı ve engelleyici olmayan belirsizlik bulgusu
+[GEÇTİ] FIN-H2: hash adlı parametre hash alanına aktarılır => isim güveni yerine belirsizlik
+[GEÇTİ] FIN-H3: [koruma] kaynağı kanıtlı/sabit/salt atamalarında belirsizlik yok; düz metin kesin bulgu olarak kalır
+[GEÇTİ] FIN-G7: [koruma] servis tipli alan (PasswordService _passwords) parola değeri sayılmaz; string alan kesin bulgu kalır
+[GEÇTİ] FIN-A6: [koruma] KDF argümanında interpolasyon (pepper) kapsamı/ifadeyi bölmez => bulgu yok
+[GEÇTİ] FIN-D7: aynı ad iki tanım (biri KDF, biri düz metin) => alıcısız çağrı da güvenilmez
+[GEÇTİ] FIN-D8: benzersiz KDF yardımcı adı ilgisiz tipte bir alıcıdan çağrılırsa güvenilmez
+[GEÇTİ] BV-1: geçerli ve derlenebilir C# + uyumlu SQL => Passed, hata yok
+[GEÇTİ] BV-2: tanımlanmamış metot (CombineHashAndPassword) => CS0103, dosya ve satırla reddedilir
+[GEÇTİ] BV-3: yanlış constructor çağrısı (parametre isteyen sınıf parametresiz) => CS7036 ile reddedilir
+[GEÇTİ] BV-4: eksik namespace/referans ve sözdizimi hataları yakalanır; yalnızca .NET BCL kullanılabilir
+[GEÇTİ] BV-5: C# modelindeki SifreHash SQL tablosunda yoksa tutarsızlık raporlanır (derleme başarılı olsa da)
+[GEÇTİ] BV-5b: tür uyumsuzluğu (decimal Bakiye <-> NVARCHAR) raporlanır
+[GEÇTİ] BV-6: C# ve SQL uyumlu (tekil/çoğul tablo adı, büyük/küçük harf, navigasyon özelliği) => tutarlılık başarılı
+[GEÇTİ] BV-7a: validator çalışamazsa (geçici dizin oluşturulamaz) sonuç Passed değil, Error
+[GEÇTİ] BV-7b: pipeline'da validator istisna fırlatırsa PASS yok: ERROR, Security/Reviewer çalışmaz, dosya yazılmaz
+[GEÇTİ] BV-7c: validator Error sonucu döndürürse PASS yok: ERROR
+[GEÇTİ] BV-8: validator varsayılan olarak KAPALI: parametre verilmezse derlenmeyen kod eski davranışla değerlendirilir
+[GEÇTİ] BV-9: pipeline + gerçek validator: derleme hatası => [B1] FAIL, Security/Reviewer atlanır, hatalar 2. deneme girdisine eklenir; düzeltilmiş kod PASS
+[GEÇTİ] BV-10: iki denemede de tutarsızlık => FAIL, dosya yazılmaz, audit raporu [B1] gerekçesini içerir
+[GEÇTİ] BV-11: geçici proje dizini sistem temp altında oluşturulur, çıktı/çalışma dizinine dosya bırakılmaz ve doğrulamadan sonra silinir
+[GEÇTİ] BV-12: SQL bloğu boş (yalnızca boşluk) => Passed değil (BV002)
+[GEÇTİ] BV-13: SQL bloğunda yalnızca geçersiz metin / yalnızca yorum => Passed değil (BV103)
+[GEÇTİ] BV-14: SQL'de CREATE TABLE yok (yalnızca INSERT/SELECT/CREATE VIEW) => Passed değil (BV103)
+[GEÇTİ] BV-15: parser'ın güvenilir çözemediği CREATE TABLE biçimleri => Passed değil (BV104), satırla raporlanır
+[GEÇTİ] BV-16: C# entity (Id'li model) var ama karşılık gelen SQL tablosu yok => Passed değil (BV105)
+[GEÇTİ] BV-17: SQL tablosu var ama karşılık gelen C# entity yok => Passed değil (BV202 artık hata)
+[GEÇTİ] BV-18: [koruma] desteklenen geçerli CREATE TABLE biçimleri hâlâ Passed (IF NOT EXISTS, şema/köşeli/çift tırnak/backtick adlar, yorumlar, CONSTRAINT, DEFAULT(..), küçük harf, NVARCHAR(MAX))
+[GEÇTİ] BV-19: pipeline + gerçek validator: CREATE TABLE içermeyen SQL ile kod PASS alamaz, dosya yazılmaz
+[GEÇTİ] SR-1: 1. denemede SQL bloğu eksik => döngü ERROR ile kapanmaz; 2. denemeye eksik blok uyarısı + özgün plan gider; tamamlanan çift PASS ve yazılır
+[GEÇTİ] SR-2: SQL bloğu İKİ denemede de eksik => fail-closed ERROR, Security/Reviewer çalışmaz, dosya yazılmaz, mevcut dosyalar korunur
+[GEÇTİ] SR-3: 1. denemede C# bloğu eksik => '```csharp kod bloğu eksik' uyarısıyla 2. deneme; tamamlanan çift PASS
+[GEÇTİ] SR-4: kısmi taramanın BAŞKA nedeni (kapanmamış kod çiti) => eski davranış: 1. denemede ERROR, 2. deneme yok
+[GEÇTİ] SR-5: deneme hakkı yoksa (maxAttempts=1) eksik SQL => eski davranış: ERROR, yeniden deneme yok
+[GEÇTİ] SR-6: eksik SQL denemesinde SAST engelleyici bulgu varsa 2. deneme girdisi bulguları (ve parola yönergesini) de içerir
+[GEÇTİ] SR-7: Developer prompt'u iki bloğun da zorunlu olduğunu açık şablonla söyler (önce ```csharp sonra ```sql)
+[GEÇTİ] SR-8: Developer prompt'u beş zorunlu using satırını ve SqlConnection/SqlCommand/SqlClient yasağını açıkça söyler; şablon using'lerle başlar
+[GEÇTİ] SR-9: gerçek validator: SqlConnection/SqlCommand (CS1069) => 2. deneme girdisinde 'SqlConnection kullanma, bellek içi List kullan' ipucu; düzeltilmiş kod PASS
+[GEÇTİ] SR-10: gerçek validator: using System.Security.Cryptography eksik (CS0103) => using ipucu; düzeltilmiş kod PASS
+[GEÇTİ] SR-11: ilgisiz derleme hatası (BV-9: CS0103 CombineHashAndPassword) => hiç [İPUCU] eklenmez; 2 denemede de düzelmezse FAIL ve dosya yazılmaz
+[GEÇTİ] SR-12: ipucu seçimi: CS1069, CS0246/CS0103/CS0234'te SqlClient veya kripto türü adı (Türkçe Roslyn mesajı dahil), diğer CS0246 => genel ipucu; CS0103 ilgisiz => yok
+[GEÇTİ] SR-13: prompt şablonundaki beş using ile başlayan kod gerçek validator'da tanısız derlenir
+[GEÇTİ] QM-1: GERÇEK Qwen yanıtı (hafıza yankısı, 9 C#/SQL bloğu): yalnızca ilk C#/SQL çifti değerlendirilir => yinelenen sınıf/CS1529/CWE-798 yok, yalnızca 4 gerçek CS0103
+[GEÇTİ] QM-2: GERÇEK Qwen yanıtı => 2. deneme girdisi: using ipucu + tek blok ipucu + ÖNCEKİ KODUN + ÖZGÜN GÖREV VE PLAN; düzeltilmiş kod gerçek SAST+validator ile PASS ve yalnızca değerlendirilen kod yazılır
+[GEÇTİ] QM-3: SelectEvaluatedBlocks: tek çift/kapanmamış çit/tanınmayan dil/eksik blok => metin DEĞİŞMEZ; birden fazla blok => ilk çift
+[GEÇTİ] QM-4: SAST ve validator, değerlendirilen kodda kalan engelleyici bulguyu yine yakalar (seçim güvenlik denetimini atlatmaz)
+[GEÇTİ] QM-5: GERÇEK Planner yanıtı (SqlConnection'lı tam kod): StripCodeBlocks kodu çıkarır, düz metin kalır; çitsiz metin aynen; kapanmamış çit sonuna kadar çıkarılır
+[GEÇTİ] QM-6: ProjectMemory.GetContext: kod blokları ve uzun metin modele gitmez, kopyalama uyarısı var, en yeni kayıt korunur; History tam kalır
+[GEÇTİ] QM-7: GERÇEK Developer 1. deneme (SqlConnection + Rfc2898DeriveBytes.Create) => SqlClient ve Pbkdf2 API ipuçları; yinelenme hataları => tek blok ipucu
+[GEÇTİ] QM-8: 2. deneme bağlamı: önceki kod sınırı aşarsa eklenmez (bağlam taşmaz); Security FAIL yolunda da görev/plan ve önceki kod gider
+[GEÇTİ] SC-1: Security prompt'u prototip kapsamını tanımlar (kapsam dışı → [ÖNERİ]; somut açıklar her zaman [CWE]); Reviewer yalnızca [ÖNERİ]'yi engelleyici saymaz, somut açıkta FAIL kalır
+[GEÇTİ] SC-2: Reviewer ayrıştırıcısı ve kapı değişmedi: gerçek rapor + 'KARAR: FAIL' → FAIL; SAST engelleyici bulgu varken Reviewer PASS olsa bile FAIL
+[GEÇTİ] SC-3: GERÇEK cüzdan günlüğü: 1. deneme derlendi+SAST temiz, Reviewer FAIL → 2. deneme girdisi: Security raporu + CWE-863 ve CWE-327 yönergesi + [DAR DÜZELTME] + ÖNCEKİ KODUN + görev
+[GEÇTİ] SC-4: ELLE YAZILMIŞ dar düzeltme hedefi (yalnızca CWE-863 + CWE-327): gerçek SAST engelleyicisiz, gerçek BuildValidator 0 hata → Reviewer PASS ile 2. denemede PASS
+[GEÇTİ] SC-5: yönerge seçimi yalnızca [CWE-...] satırlarından: [ÖNERİ]'deki IDOR/Base64 sözcükleri yönerge tetiklemez; derleme hatası yolunda derleme odaklı dar düzeltme; doğrulayıcısız eski yol değişmez
+[GEÇTİ] SD-1: Foreman/Planner prompt'u görevde istenmeyen varlık/özellik eklemeyi yasaklar; 'gizli anahtar' örneği yok (iki gerçek çalıştırmada AnahtarCifti buradan türedi)
+[GEÇTİ] SD-2: GERÇEK günlük #2: hata tek satırda (184, fazladan ')'); parantez düzeltilince derleniyor ama SAST 2×CWE-256 (parola AnahtariOku→GirisYap taşınıyor) — SAST değişmedi
+[GEÇTİ] SD-3: GERÇEK günlük #2 → 2. deneme girdisi: [HATALI SATIRLAR] içinde 184. satırın KENDİSİ, parola taşıma/oturum yönergesi, 'aynen geri gönderme' ve istenmeyen özelliği kaldırma izni; aynı kod tekrar gelirse FAIL ve dosya yok
+[GEÇTİ] SD-4: ELLE YAZILMIŞ hedef: istenmeyen AnahtarCifti özelliği kaldırılınca gerçek SAST engelsiz + gerçek BuildValidator 0 hata → 2. denemede PASS
+[GEÇTİ] SD-5: [HATALI SATIRLAR]: derleme başarılıysa boş; başka dosyadaki/aralık dışı tanılar atlanır; en fazla 8 satır; uzun satır kısaltılır; KDF yoksa parola taşıma yönergesi eklenmez
+[GEÇTİ] SE-1: Security: övgü [CWE] ile başlamaz, [CWE] yalnızca gerçek açık, SQL yoksa CWE-89 yok, uydurma API yok, IDOR/tutar ASLA [ÖNERİ]; Reviewer içeriğe bakar ([ÖNERİ] etiketli somut açık da FAIL; [SAST ONAYI] + yalnızca övgü/altyapı önerisi PASS); Developer tutar ve oturum kuralı
+[GEÇTİ] SE-2: GERÇEK günlük #3'ün 'temiz' 2. deneme kodu ÇALIŞTIRILDI: e-postayı bilen kurbandan para çeker (IDOR) ve negatif tutarla para alır → Reviewer FAIL'i doğruydu (SAST/derleme bunu göremez)
+[GEÇTİ] SE-3: ELLE YAZILMIŞ güvenli hedef (oturum anahtarı + tutar>0; model çıktısı değil): gerçek SAST engelsiz, gerçek BuildValidator 0 hata; aynı saldırılar ÇALIŞMAZ; Reviewer PASS ile PASS
+
+Toplam: 182 | Geçen: 182 | Kalan: 0

@@ -1,0 +1,6 @@
+Bu görüntüler Linux'ta Mono + Xvfb ile ÖRNEK görünüm modelleriyle çizilmiştir.
+Gerçek çalıştırma sonucu değildir; Windows görünümünden farklıdır (yazı tipleri, başlık çubuğu, kaydırma çubukları).
+
+sunum_*.png (jüri sunumu iyileştirmeleri): imza kartı/şeridi, "Çıktı Klasörünü Aç" ve "Klasörde Göster" düğmeleri. Değerler ve yollar ÖRNEKTİR.
+
+uretilen_arayuz_banka.png / uretilen_arayuz_uyelik.png: "Arayüz Oluştur ve Çalıştır (.exe)" ile ÜRETİLEN uygulama. Kaynaklar gerçek üreticiyle (GeneratedAppSources) bir ÖRNEK kütüphaneden üretildi, Mono WinForms ile derlenip Xvfb'de açıldı ve düğmelere programla tıklandı (hesap açma, transfer, kayıt, giriş). Gerçek model çıktısı DEĞİLDİR; Windows görünümü farklıdır.
