@@ -65,6 +65,14 @@ dotnet run --project ProjectForeman.WinForms
 
 The test suites run without LM Studio (the application tests use a fake LM handler). `Publish_WinForms.bat` produces a single executable and a desktop shortcut; see [`BENIOKU_WINDOWS.md`](BENIOKU_WINDOWS.md) (Turkish) for build, test and manual verification steps.
 
+## Design decisions
+
+Architecture Decision Records in [`docs/adr/`](docs/adr/):
+
+- [ADR 001: Fail-closed decision gate](docs/adr/001-fail-closed-decision-gate.md)
+- [ADR 002: Roslyn compilation and CWE-based SAST before anything reaches the output directory](docs/adr/002-in-memory-roslyn-and-cwe-sast-gates.md)
+- [ADR 003: Bounded revision loop and append-only audit log](docs/adr/003-bounded-revision-loop-and-audit-log.md)
+
 ## Repository layout
 
 ```
@@ -73,6 +81,7 @@ ForemanTests/              Core tests (182) + regression tests on real model out
 ProjectForeman.App/        Orchestrator, events, presenters, UI generator (AppGen); UI-independent logic
 ProjectForeman.WinForms/   Desktop UI (net8.0-windows)
 ForemanAppTests/           Application-layer tests (103)
+docs/adr/                  Architecture Decision Records
 kanitlar/                  Test output, mutation (red-check) results and preview screenshots
 TESLIM_RAPORU.md           Change log with rationale, evidence and unverified points (Turkish)
 ```
@@ -83,3 +92,7 @@ TESLIM_RAPORU.md           Change log with rationale, evidence and unverified po
 - **SAST is heuristic:** it does not track inter-procedural data flow. Functional logic errors (e.g. a wrong balance condition) are left to the LLM Reviewer.
 - **Model non-determinism:** results from a single run should not be generalised.
 - **Test secret:** `sk-live-1234567890abcdef` in the tests is a fake value used to prove that SAST catches hard-coded secrets.
+
+## License
+
+[MIT](LICENSE) © 2026 İbrahim Berkay Tunçdemir

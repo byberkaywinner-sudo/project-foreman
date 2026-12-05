@@ -74,3 +74,7 @@ Tek tıkla çalıştırılabilir dosya için `Publish_WinForms.bat` dosyasına �
 - **SAST sezgiseldir:** Metotlar arası veri akışını izlemez. İşlevsel mantık hatalarını (ör. yanlış bakiye koşulu) SAST veya derleme yakalayamaz; bunlar LLM Reviewer'a kalır.
 - **Model belirsizliği:** Model deterministik değildir. Tek bir çalıştırmadan genelleme yapılmamalıdır.
 - **Test sırrı:** Testlerde geçen `sk-live-1234567890abcdef` gerçek bir anahtar değildir. SAST'ın sabit sırrı yakaladığını doğrulayan sahte bir test değeridir.
+
+## Tasarım kararları ve lisans
+
+Mimari karar kayıtları (ADR, İngilizce): [`docs/adr/`](docs/adr/). Lisans: [MIT](LICENSE).
